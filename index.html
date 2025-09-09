@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy 2nd Monthsary 🌻</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(to top, #38bdf8, #bae6fd);
+      }
+
+      /* Sun glow */
+      @keyframes sunGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 60px rgba(255, 235, 59, 0.8),
+            0 0 120px rgba(255, 235, 59, 0.5), 0 0 200px rgba(255, 235, 59, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 80px rgba(255, 235, 59, 1),
+            0 0 160px rgba(255, 235, 59, 0.6), 0 0 240px rgba(255, 235, 59, 0.4);
+        }
+      }
+      .sun {
+        animation: sunGlow 3s ease-in-out infinite;
+      }
+
+      /* Clouds */
+      .cloud {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.8;
+        animation: moveClouds linear infinite;
+      }
+      @keyframes moveClouds {
+        from {
+          transform: translateX(-200px);
+        }
+        to {
+          transform: translateX(110vw);
+        }
+      }
+
+      /* Birds */
+      @keyframes flapLeft {
+        0%,
+        100% {
+          transform: rotate(10deg);
+        }
+        50% {
+          transform: rotate(-20deg);
+        }
+      }
+      @keyframes flapRight {
+        0%,
+        100% {
+          transform: rotate(-10deg);
+        }
+        50% {
+          transform: rotate(20deg);
+        }
+      }
+      @keyframes flyBird {
+        from {
+          transform: translateX(-50px);
+        }
+        to {
+          transform: translateX(110vw);
+        }
+      }
+      .bird {
+        animation: flyBird linear forwards;
+      }
+      .bird::before,
+      .bird::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 10px;
+        border-top: 2px solid black;
+        border-radius: 50% 50% 0 0;
+        top: 5px;
+      }
+      .bird::before {
+        left: 0;
+        transform-origin: right center;
+        animation: flapLeft 0.6s infinite;
+      }
+      .bird::after {
+        right: 0;
+        transform-origin: left center;
+        animation: flapRight 0.6s infinite;
+      }
+
+      /* Sunflower sway */
+      @keyframes sway {
+        0%,
+        100% {
+          transform: rotate(2deg);
+        }
+        50% {
+          transform: rotate(-2deg);
+        }
+      }
+      .flower-head {
+        transform-origin: bottom center;
+        animation: sway 3s ease-in-out infinite;
+      }
+
+      /* Zoom */
+      @keyframes zoomIn {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(2.5);
+        }
+      }
+      .zoom-effect {
+        animation: zoomIn 0.6s forwards ease-in-out;
+      }
+      @keyframes zoomOut {
+        from {
+          transform: scale(2.5);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .zoom-out {
+        animation: zoomOut 0.6s forwards ease-in-out;
+      }
+
+      /* Envelope popup */
+      .envelope {
+        transition: all 0.5s ease;
+        transform-origin: bottom center;
+      }
+      .envelope.open .flap {
+        transform: rotateX(180deg);
+      }
+
+      /* Sparkles */
+      .sparkle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle 2s infinite;
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* Cute scrollbar */
+      .note-scroll::-webkit-scrollbar {
+        width: 8px;
+      }
+      .note-scroll::-webkit-scrollbar-track {
+        background: #fff8e7;
+        border-radius: 10px;
+      }
+      .note-scroll::-webkit-scrollbar-thumb {
+        background: #f6c344;
+        border-radius: 10px;
+        border: 2px solid #fff8e7;
+      }
+      .note-scroll::-webkit-scrollbar-thumb:hover {
+        background: #e0a800;
+      }
+      .note-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: #f6c344 #fff8e7;
+      }
+
+      /* Floating animation for cuteness */
+      .floaty {
+        animation: floaty 3s ease-in-out infinite;
+      }
+      @keyframes floaty {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sun -->
+    <div
+      class="sun absolute top-10 right-10 w-32 h-32 rounded-full z-0"
+      style="background: radial-gradient(circle, #ffeb3b, #fbc02d)"
+    ></div>
+
+    <!-- Clouds -->
+    <div class="clouds absolute top-0 left-0 w-full h-full z-0"></div>
+
+    <!-- Sunflower -->
+    <div
+      class="sunflower absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10"
+    >
+      <div
+        class="stem absolute w-5 h-[200px] bg-green-700 top-[100px] left-1/2 -translate-x-1/2"
+      ></div>
+      <div
+        class="leaf absolute w-[80px] h-[40px] bg-green-600 rounded-[30px_0] left-[-16px] top-[170%]"
+      ></div>
+      <div
+        class="leaf absolute w-[80px] h-[40px] bg-green-600 rounded-[30px_0] right-[-44px] top-[170%] rotate-[30deg]"
+      ></div>
+
+      <!-- Head -->
+      <div class="flower-head relative cursor-pointer" id="flowerHead">
+        <div
+          class="flower-center relative z-10 w-[100px] h-[100px] rounded-full flex items-center justify-center"
+          style="background: radial-gradient(circle, #5d3a00, #3e2600)"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Envelope popup -->
+    <div
+      id="envelope"
+      class="envelope absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-0 opacity-0 transition duration-700 z-20"
+    >
+      <div
+        class="relative w-[90vw] max-w-md h-[240px] sm:w-[460px] sm:h-[290px] md:w-[560px] md:h-[330px] lg:w-[660px] lg:h-[370px] bg-white border-2 border-[#a8bfa4] rounded-2xl shadow-2xl overflow-hidden floaty"
+      >
+        <!-- Flap -->
+        <div
+          class="flap absolute top-0 left-0 w-full h-1/2 bg-[#dfe8dc] origin-top transition duration-500"
+        ></div>
+
+        <!-- Note -->
+        <div
+          class="absolute inset-0 flex justify-center text-center p-6 sm:p-8 overflow-y-auto items-start note-scroll"
+        >
+          <div
+            class="bg-white p-6 rounded-2xl shadow-lg max-w-2xl border-2 border-[#c7d8c5] relative"
+          >
+            <!-- Tiny heart accent -->
+            <div
+              class="absolute -top-3 -right-3 bg-[#6b8e6d] text-white rounded-full w-8 h-8 flex items-center justify-center text-sm shadow-md"
+            >
+              💌
+            </div>
+
+            <p
+              class="text-[#3a3a3a] font-bold text-lg sm:text-xl md:text-2xl leading-relaxed font-serif"
+            >
+              My Love, 🌻💛
+            </p>
+
+            <p
+              class="text-[#3a3a3a] text-base sm:text-lg md:text-xl leading-relaxed mt-4"
+            >
+              Happy 2nd Monthsary! These past two months with you have been
+              nothing short of magical. Every day feels brighter and warmer
+              because of your love—like sunshine that never fades. 🌞
+            </p>
+
+            <p
+              class="text-[#3a3a3a] text-base sm:text-lg md:text-xl leading-relaxed mt-4"
+            >
+              Thank you for being my safe place, my joy, and my greatest
+              blessing. I’m so grateful for every laugh we share, every moment
+              we hold, and every memory we create together.
+            </p>
+
+            <p
+              class="text-[#3a3a3a] text-base sm:text-lg md:text-xl leading-relaxed mt-4"
+            >
+              You are my sunshine forever. 💛
+            </p>
+
+            <p
+              class="text-[#6b8e6d] font-bold text-lg sm:text-xl md:text-2xl leading-relaxed mt-6 font-serif italic"
+            >
+              Always yours,<br />
+              [Your Name] ❣️
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Clouds
+      function createCloud() {
+        const cloud = document.createElement("div");
+        cloud.classList.add("cloud");
+        const w = Math.random() * 120 + 80;
+        const h = Math.random() * 60 + 40;
+        cloud.style.width = w + "px";
+        cloud.style.height = h + "px";
+        cloud.style.top = Math.random() * 50 + "vh";
+        cloud.style.opacity = (Math.random() * 0.5 + 0.5).toFixed(2);
+        const d = Math.random() * 30 + 20;
+        cloud.style.animationDuration = d + "s";
+        document.body.appendChild(cloud);
+        setTimeout(() => cloud.remove(), d * 1000);
+      }
+      setInterval(createCloud, 2000);
+      for (let i = 0; i < 10; i++) createCloud();
+
+      // Birds
+      function createBird() {
+        const bird = document.createElement("div");
+        bird.className = "bird absolute w-[40px] h-[20px]";
+        bird.style.top = Math.random() * window.innerHeight * 0.4 + "px";
+        const d = Math.random() * 5 + 5;
+        bird.style.animationDuration = d + "s";
+        document.body.appendChild(bird);
+        setTimeout(() => bird.remove(), d * 1000);
+      }
+      setInterval(createBird, 2500);
+
+      // Sunflower petals
+      const flowerHead = document.querySelector(".flower-head");
+      const center = document.querySelector(".flower-center");
+      const petalCount = 20;
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement("div");
+        petal.className = "absolute w-[40px] h-[80px] rounded-full";
+        petal.style.background = "radial-gradient(circle,#ffdd55,#ffb300)";
+        petal.style.top = "120%";
+        petal.style.left = "50%";
+        petal.style.transformOrigin = "center -30px";
+        petal.style.transform = `translate(-50%,-50%) rotate(${
+          (360 / petalCount) * i
+        }deg)`;
+        flowerHead.insertBefore(petal, center);
+      }
+
+      // Envelope show/hide
+      let isZoomed = false;
+      const envelope = document.getElementById("envelope");
+
+      flowerHead.addEventListener("click", (e) => {
+        if (!isZoomed) {
+          flowerHead.classList.remove("zoom-out");
+          flowerHead.classList.add("zoom-effect");
+          isZoomed = true;
+          setTimeout(() => {
+            envelope.classList.remove("scale-0", "opacity-0");
+            envelope.classList.add("scale-100", "opacity-100", "open");
+          }, 600);
+        }
+        e.stopPropagation();
+      });
+
+      document.addEventListener("click", (e) => {
+        if (isZoomed && !flowerHead.contains(e.target)) {
+          flowerHead.classList.remove("zoom-effect");
+          flowerHead.classList.add("zoom-out");
+          isZoomed = false;
+          envelope.classList.add("scale-0", "opacity-0");
+          envelope.classList.remove("scale-100", "opacity-100", "open");
+        }
+      });
+
+      // Sparkles
+      function createSparkle() {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.top = Math.random() * 100 + "vh";
+        s.style.animationDuration = Math.random() * 2 + 1 + "s";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 2000);
+      }
+      setInterval(createSparkle, 500);
+    </script>
+  </body>
+</html>
